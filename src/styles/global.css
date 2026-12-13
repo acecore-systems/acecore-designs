@@ -1,3 +1,4 @@
+@import './ace-ui.generated.css';
 @import 'tailwindcss/index.css' source('../');
 @import './brand.css';
 
@@ -13,9 +14,7 @@
   --color-brand-800: color-mix(in srgb, var(--ink-accent) 60%, #00022b);
   --color-brand-900: color-mix(in srgb, var(--ink-accent) 60%, #00022b);
   --color-brand-950: #20252b;
-  --font-sans:
-    'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
-    'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif;
+  --font-sans: var(--ace-sans);
   --font-weight-600: 600;
   --font-weight-700: 700;
   --font-weight-800: 800;

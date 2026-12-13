@@ -3,3 +3,5 @@ dist
 .astro
 package-lock.json
 public/favicon.svg
+**/ace-ui.generated.css
+**/ace-interactions.generated.js
