@@ -102,7 +102,7 @@ const validateInternal = (value, path) => {
       `アンカー: ${target}`,
     )
 }
-const validateLinks = (html, path) => {
+const validateLinks = (html, path, locale) => {
   for (const link of tags(html, 'a')) {
     const target = new URL(link.href, absolute(path))
     assert.ok(
@@ -111,7 +111,9 @@ const validateLinks = (html, path) => {
         'acecore.net',
         'schools.acecore.net',
         'hatt.acecore.net',
-      ].includes(target.hostname) || portfolioUrls.has(target.href),
+      ].includes(target.hostname) ||
+        portfolioUrls.has(target.href) ||
+        (locale === 'ja' && target.href === 'tel:0120987370'),
       `未確認の外部リンク: ${target}`,
     )
     validateInternal(link.href, path)
@@ -342,7 +344,7 @@ for (const locale of approvedLocales) {
           `${path}: ${shell}→${target}`,
         )
     }
-    validateLinks(html, path)
+    validateLinks(html, path, locale)
     const graph = elements(html, 'script')
       .filter((script) => script.attributes.type === 'application/ld+json')
       .flatMap((script) => JSON.parse(script.html)['@graph'])
